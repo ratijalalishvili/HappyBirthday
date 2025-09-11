@@ -8,12 +8,13 @@
 
 /* Begin PBXBuildFile section */
 		09504B9E2E736DD400A51E96 /* HappyBirthdayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504B9D2E736DD400A51E96 /* HappyBirthdayApp.swift */; };
-		09504BA02E736DD400A51E96 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504B9F2E736DD400A51E96 /* ContentView.swift */; };
 		09504BA22E736DD600A51E96 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 09504BA12E736DD600A51E96 /* Assets.xcassets */; };
 		09504BA52E736DD600A51E96 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 09504BA42E736DD600A51E96 /* Preview Assets.xcassets */; };
 		09504BAF2E736DD600A51E96 /* HappyBirthdayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504BAE2E736DD600A51E96 /* HappyBirthdayTests.swift */; };
 		09504BB92E736DD600A51E96 /* HappyBirthdayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504BB82E736DD600A51E96 /* HappyBirthdayUITests.swift */; };
 		09504BBB2E736DD600A51E96 /* HappyBirthdayUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504BBA2E736DD600A51E96 /* HappyBirthdayUITestsLaunchTests.swift */; };
+		09504BC92E73711B00A51E96 /* DetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504BC82E73711B00A51E96 /* DetailsView.swift */; };
+		09504BCB2E73726100A51E96 /* DetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504BCA2E73726100A51E96 /* DetailsViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -36,7 +37,6 @@
 /* Begin PBXFileReference section */
 		09504B9A2E736DD400A51E96 /* HappyBirthday.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HappyBirthday.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		09504B9D2E736DD400A51E96 /* HappyBirthdayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HappyBirthdayApp.swift; sourceTree = "<group>"; };
-		09504B9F2E736DD400A51E96 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		09504BA12E736DD600A51E96 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		09504BA42E736DD600A51E96 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		09504BAA2E736DD600A51E96 /* HappyBirthdayTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HappyBirthdayTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -44,6 +44,8 @@
 		09504BB42E736DD600A51E96 /* HappyBirthdayUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HappyBirthdayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		09504BB82E736DD600A51E96 /* HappyBirthdayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HappyBirthdayUITests.swift; sourceTree = "<group>"; };
 		09504BBA2E736DD600A51E96 /* HappyBirthdayUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HappyBirthdayUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		09504BC82E73711B00A51E96 /* DetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsView.swift; sourceTree = "<group>"; };
+		09504BCA2E73726100A51E96 /* DetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,8 +96,8 @@
 		09504B9C2E736DD400A51E96 /* HappyBirthday */ = {
 			isa = PBXGroup;
 			children = (
+				09504BC72E7370FD00A51E96 /* Details */,
 				09504B9D2E736DD400A51E96 /* HappyBirthdayApp.swift */,
-				09504B9F2E736DD400A51E96 /* ContentView.swift */,
 				09504BA12E736DD600A51E96 /* Assets.xcassets */,
 				09504BA32E736DD600A51E96 /* Preview Content */,
 			);
@@ -125,6 +127,15 @@
 				09504BBA2E736DD600A51E96 /* HappyBirthdayUITestsLaunchTests.swift */,
 			);
 			path = HappyBirthdayUITests;
+			sourceTree = "<group>";
+		};
+		09504BC72E7370FD00A51E96 /* Details */ = {
+			isa = PBXGroup;
+			children = (
+				09504BC82E73711B00A51E96 /* DetailsView.swift */,
+				09504BCA2E73726100A51E96 /* DetailsViewModel.swift */,
+			);
+			path = Details;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -257,8 +268,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				09504BA02E736DD400A51E96 /* ContentView.swift in Sources */,
 				09504B9E2E736DD400A51E96 /* HappyBirthdayApp.swift in Sources */,
+				09504BC92E73711B00A51E96 /* DetailsView.swift in Sources */,
+				09504BCB2E73726100A51E96 /* DetailsViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
