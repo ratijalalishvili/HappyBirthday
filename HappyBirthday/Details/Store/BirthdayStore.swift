@@ -2,7 +2,7 @@
 //  BirthdayStore.swift
 //  HappyBirthday
 //
-//  Created by Rati Jalalishvili on 15.09.25.
+//  Created by Rati Jalalishvili on 12.09.25.
 //
 
 import Foundation
@@ -10,6 +10,7 @@ import UIKit
 
 protocol BirthdayStore {
     func load() throws -> BirthdayProfile?
+    /// Overwrites previous profile. If `image` is nil, the old image file is deleted.
     func save(profile: BirthdayProfile, image: UIImage?) throws
     func loadImage(named: String) -> UIImage?
 }
@@ -24,11 +25,7 @@ final class DiskBirthdayStore: BirthdayStore {
     private var documentsURL: URL {
         fm.urls(for: .documentDirectory, in: .userDomainMask).first!
     }
-
-    private var profileURL: URL {
-        documentsURL.appendingPathComponent(profileFileName)
-    }
-
+    private var profileURL: URL { documentsURL.appendingPathComponent(profileFileName) }
     private var imagesDirURL: URL {
         let url = documentsURL.appendingPathComponent(imagesDirName, isDirectory: true)
         if !fm.fileExists(atPath: url.path) {
@@ -45,27 +42,40 @@ final class DiskBirthdayStore: BirthdayStore {
         return try JSONDecoder().decode(BirthdayProfile.self, from: data)
     }
 
+    /// SINGLE-INSTANCE BEHAVIOR:
+    /// - Always overwrite the previous JSON.
+    /// - If `image` is provided: save it and delete old image (if different).
+    /// - If `image` is nil: delete any previous image so nothing stale remains.
     func save(profile: BirthdayProfile, image: UIImage?) throws {
+        let previous = try? load()
+
         var profileToSave = profile
+        let oldFileName = previous?.imageFileName
 
-        if let image {
-            let fileName = "\(UUID().uuidString).jpg"
-            let fileURL = imagesDirURL.appendingPathComponent(fileName)
-            guard let jpeg = image.jpegData(compressionQuality: 0.9) else {
-                throw NSError(domain: "DiskBirthdayStore", code: -1, userInfo: [NSLocalizedDescriptionKey: "Failed to encode image"])
+        if let image { // save new image
+            let newName = "\(UUID().uuidString).jpg"
+            let newURL = imagesDirURL.appendingPathComponent(newName)
+            guard let data = image.jpegData(compressionQuality: 0.9) else {
+                throw NSError(domain: "DiskBirthdayStore", code: -2,
+                              userInfo: [NSLocalizedDescriptionKey: "Image encoding failed"])
             }
-            try jpeg.write(to: fileURL, options: .atomic)
+            try data.write(to: newURL, options: .atomic)
+            profileToSave.imageFileName = newName
 
-            // Optionally delete old image if replacing
-            if let old = profile.imageFileName, old != fileName {
-                let oldURL = imagesDirURL.appendingPathComponent(old)
-                try? fm.removeItem(at: oldURL)
+            // delete old image if different
+            if let old = oldFileName, old != newName {
+                try? fm.removeItem(at: imagesDirURL.appendingPathComponent(old))
             }
-            profileToSave.imageFileName = fileName
+        } else {
+            // caller wants to overwrite WITHOUT an image -> delete old image
+            if let old = oldFileName {
+                try? fm.removeItem(at: imagesDirURL.appendingPathComponent(old))
+            }
+            profileToSave.imageFileName = nil
         }
 
-        let data = try JSONEncoder().encode(profileToSave)
-        try data.write(to: profileURL, options: .atomic)
+        let encoded = try JSONEncoder().encode(profileToSave)
+        try encoded.write(to: profileURL, options: .atomic)
     }
 
     func loadImage(named: String) -> UIImage? {

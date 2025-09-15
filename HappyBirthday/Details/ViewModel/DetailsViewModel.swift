@@ -17,6 +17,11 @@ final class DetailsViewModel: ObservableObject {
     @Published var showSettingsAlert = false
     @Published var avatarImage: UIImage?
     
+    
+    var isButtonDisabled: Bool {
+        name.isEmpty
+    }
+    
     var selectedPhotoItem: PhotosPickerItem? {
         didSet {
             Task {
@@ -25,13 +30,36 @@ final class DetailsViewModel: ObservableObject {
         }
     }
     
-        
-    var isButtonDisabled: Bool {
-        name.isEmpty
+    private let store: BirthdayStore
+
+    init(store: BirthdayStore = DiskBirthdayStore.shared) {
+        self.store = store
+        loadFromStore()
+    }
+    
+    func loadFromStore() {
+        do {
+            if let profile = try store.load() {
+                self.name = profile.name
+                self.birthDay = profile.birthDay
+                if let file = profile.imageFileName,
+                   let img = store.loadImage(named: file) {
+                    self.avatarImage = img
+                }
+            }
+        } catch {
+            print(error.localizedDescription)
+        }
     }
     
     func showBirthdayScreen() {
         // TODO: Show Birthday Screen
+        let profile = BirthdayProfile(name: name, birthDay: birthDay, imageFileName: nil)
+        do {
+            try store.save(profile: profile, image: avatarImage)
+        } catch {
+            print("Save error:", error)
+        }
     }
     
     func  handleCameraButtonTapped() {

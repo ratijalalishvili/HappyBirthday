@@ -54,7 +54,7 @@ struct DetailsView: View {
     }
     
     var birthdayPicker: some View {
-        DatePicker("Choose Birthday",
+        DatePicker("",
                    selection: $viewModel.birthDay,
                    in: Calendar.current.date(from: DateComponents(year: 1980))!...Date.now,
                    displayedComponents: .date)
