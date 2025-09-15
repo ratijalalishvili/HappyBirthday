@@ -8,6 +8,7 @@
 import Foundation
 import PhotosUI
 import UIKit
+import SwiftUI
 import _PhotosUI_SwiftUI
 
 final class DetailsViewModel: ObservableObject {
@@ -17,9 +18,19 @@ final class DetailsViewModel: ObservableObject {
     @Published var showSettingsAlert = false
     @Published var avatarImage: UIImage?
     
+    @Published var path = NavigationPath()
+    
     
     var isButtonDisabled: Bool {
         name.isEmpty
+    }
+    
+    var avatarSwiftImage: Image? {
+        if let avatarImage = avatarImage {
+            return Image(uiImage: avatarImage)
+        } else {
+            return nil
+        }
     }
     
     var selectedPhotoItem: PhotosPickerItem? {
@@ -53,13 +64,16 @@ final class DetailsViewModel: ObservableObject {
     }
     
     func showBirthdayScreen() {
-        // TODO: Show Birthday Screen
+        // Persist Profile for next app launches
         let profile = BirthdayProfile(name: name, birthDay: birthDay, imageFileName: nil)
         do {
             try store.save(profile: profile, image: avatarImage)
         } catch {
             print("Save error:", error)
         }
+        
+        // Navigate to Birthday Screeen
+        path.append(Route.birthday)
     }
     
     func  handleCameraButtonTapped() {

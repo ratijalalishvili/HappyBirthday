@@ -12,44 +12,55 @@ import PhotosUI
 struct DetailsView: View {
     @StateObject var viewModel = DetailsViewModel()
     
-    
     var body: some View {
-        VStack(spacing: 16) {
-            Text("Happy Birthday")
-                .font(.largeTitle)
-                .fontWeight(.heavy)
-                .padding(.vertical, 32)
-            
-            Text("Name")
-                .font(.title)
-                .fontWeight(.bold)
-            
-            TextField("Please Enter Name", text: $viewModel.name)
-                .font(.title)
-                .padding(.horizontal, 64)
-                .frame(height: 40)
-            
-            Text("Choose Birtday")
-                .font(.title)
-                .fontWeight(.bold)
-            
-            birthdayPicker
-
-            photoSection
-            
-            Spacer()
-            showBirthdayScreen
-        }
-        .sheet(isPresented: $viewModel.showCamera) {
-            CameraPicker(image: $viewModel.avatarImage)
-                .ignoresSafeArea()
-        }
-        .alert("Camera Access Needed",
-               isPresented: $viewModel.showSettingsAlert) {
-            Button("Open Settings") { viewModel.openAppSettings() }
-            Button("Cancel", role: .cancel) { }
-        } message: {
-            Text("Please allow camera access in Settings to take a photo.")
+        NavigationStack(path: $viewModel.path) {
+            VStack(spacing: 16) {
+                Text("Happy Birthday")
+                    .font(.largeTitle)
+                    .fontWeight(.heavy)
+                    .padding(.vertical, 32)
+                
+                Text("Name")
+                    .font(.title)
+                    .fontWeight(.bold)
+                
+                TextField("Please Enter Name", text: $viewModel.name)
+                    .font(.title)
+                    .padding(.horizontal, 64)
+                    .frame(height: 40)
+                
+                Text("Choose Birtday")
+                    .font(.title)
+                    .fontWeight(.bold)
+                
+                birthdayPicker
+                
+                photoSection
+                
+                Spacer()
+                showBirthdayScreen
+            }
+            .sheet(isPresented: $viewModel.showCamera) {
+                CameraPicker(image: $viewModel.avatarImage)
+                    .ignoresSafeArea()
+            }
+            .alert("Camera Access Needed",
+                   isPresented: $viewModel.showSettingsAlert) {
+                Button("Open Settings") { viewModel.openAppSettings() }
+                Button("Cancel", role: .cancel) { }
+            } message: {
+                Text("Please allow camera access in Settings to take a photo.")
+            }.navigationDestination(for: Route.self) { route in
+                switch route {
+                case .birthday:
+                    let factory = BirthdayCardFactory()
+                    factory.createBirthdayCard(
+                        name: viewModel.name,
+                        birthDay: viewModel.birthDay,
+                        avatar: viewModel.avatarSwiftImage
+                    )
+                }
+            }
         }
     }
     
@@ -58,13 +69,14 @@ struct DetailsView: View {
                    selection: $viewModel.birthDay,
                    in: Calendar.current.date(from: DateComponents(year: 1980))!...Date.now,
                    displayedComponents: .date)
-            .datePickerStyle(.wheel)
-            .padding(.horizontal, 64)
+        .datePickerStyle(.wheel)
+        .padding(.horizontal, 64)
     }
     
     var photoSection: some View {
         VStack(spacing: 12) {
             photoPreview
+                .clipShape(Circle())
             imageProviderHStack
         }
         .padding(.top, 8)
@@ -100,7 +112,7 @@ struct DetailsView: View {
             }
         }
         .frame(width: 120, height: 120)
-
+        
     }
     
     var imageProviderHStack: some View {
@@ -117,7 +129,7 @@ struct DetailsView: View {
                     .background(Color.blue.opacity(0.12))
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
-
+            
             Button {
                 viewModel.handleCameraButtonTapped()
             } label: {
