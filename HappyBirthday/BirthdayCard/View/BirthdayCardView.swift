@@ -11,6 +11,9 @@ struct BirthdayCardView: View {
     private var uiSet: UISet = .allCases.randomElement()!
     @ObservedObject private var viewModel: BirthdayCardViewModel
     
+    @State private var shareImage: UIImage? = nil
+    @State private var isPresentingShareSheet = false
+    
     public init(viewModel: BirthdayCardViewModel) {
         self.viewModel = viewModel
     }
@@ -38,6 +41,11 @@ struct BirthdayCardView: View {
             .sheet(isPresented: $viewModel.isShowingCamera) {
                 CameraPicker(image: $viewModel.capturedImage)
                     .ignoresSafeArea()
+            }
+            .sheet(isPresented: $isPresentingShareSheet) {
+                if let shareImage {
+                    ShareSheet(items: [shareImage])
+                }
             }
             
         }
@@ -79,6 +87,7 @@ struct BirthdayCardView: View {
             image: viewModel.avatar,
             placeholder: uiSet.placeHolderImage, 
             cameraImage: uiSet.cameraImage,
+            showCameraIcon: true,
             diameter: 270,
             borderColor: uiSet.primaryColor,
             onCameraTap: {
@@ -95,7 +104,12 @@ struct BirthdayCardView: View {
     
     var shareButton: some View {
         Button {
-            
+            let renderer = ImageRenderer(content: shareableCard)
+            renderer.scale = UIScreen.main.scale
+            if let uiImage = renderer.uiImage {
+                self.shareImage = uiImage
+                self.isPresentingShareSheet = true
+            }
         } label: {
             HStack {
                 Text("Share the news")
@@ -127,3 +141,36 @@ struct BirthdayCardView: View {
 }
 
 
+
+extension BirthdayCardView {
+    @ViewBuilder
+    var shareableCard: some View {
+        ZStack {
+            backGround
+            VStack(spacing: 0) {
+                title
+                    .padding(.top, 20)
+                ageView
+                    .padding(.top, 13)
+                bottomTextView
+                    .padding(.top, 14)
+                AvatarCircle(
+                    image: viewModel.avatar,
+                    placeholder: uiSet.placeHolderImage,
+                    cameraImage: uiSet.cameraImage,
+                    showCameraIcon: false, diameter: 270,
+                    borderColor: uiSet.primaryColor,
+                    onCameraTap: nil
+                )
+                .padding(.top, 20)
+
+                nanitLogo
+                    .padding(.top, 15)
+                    .zIndex(0)
+
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 50)
+        }
+    }
+}

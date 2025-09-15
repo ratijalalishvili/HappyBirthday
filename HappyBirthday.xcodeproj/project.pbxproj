@@ -10,6 +10,7 @@
 		090118232E78492400BBE00B /* BirthdayCardFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 090118222E78492400BBE00B /* BirthdayCardFactory.swift */; };
 		090118272E784A4B00BBE00B /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = 090118262E784A4B00BBE00B /* Route.swift */; };
 		0901182A2E784EB500BBE00B /* AvatarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 090118292E784EB500BBE00B /* AvatarView.swift */; };
+		0901182C2E7855E800BBE00B /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0901182B2E7855E800BBE00B /* ShareSheet.swift */; };
 		09504B9E2E736DD400A51E96 /* HappyBirthdayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504B9D2E736DD400A51E96 /* HappyBirthdayApp.swift */; };
 		09504BA22E736DD600A51E96 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 09504BA12E736DD600A51E96 /* Assets.xcassets */; };
 		09504BA52E736DD600A51E96 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 09504BA42E736DD600A51E96 /* Preview Assets.xcassets */; };
@@ -47,6 +48,7 @@
 		090118222E78492400BBE00B /* BirthdayCardFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthdayCardFactory.swift; sourceTree = "<group>"; };
 		090118262E784A4B00BBE00B /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
 		090118292E784EB500BBE00B /* AvatarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarView.swift; sourceTree = "<group>"; };
+		0901182B2E7855E800BBE00B /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
 		09504B9A2E736DD400A51E96 /* HappyBirthday.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HappyBirthday.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		09504B9D2E736DD400A51E96 /* HappyBirthdayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HappyBirthdayApp.swift; sourceTree = "<group>"; };
 		09504BA12E736DD600A51E96 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -112,6 +114,7 @@
 			isa = PBXGroup;
 			children = (
 				090118292E784EB500BBE00B /* AvatarView.swift */,
+				0901182B2E7855E800BBE00B /* ShareSheet.swift */,
 			);
 			path = Helper;
 			sourceTree = "<group>";
@@ -406,6 +409,7 @@
 				097E2AFA2E78260200C875D8 /* CameraPicker.swift in Sources */,
 				090118272E784A4B00BBE00B /* Route.swift in Sources */,
 				097E2B012E782A5900C875D8 /* BirthdayModel.swift in Sources */,
+				0901182C2E7855E800BBE00B /* ShareSheet.swift in Sources */,
 				097E2B0E2E78377600C875D8 /* BirthdayCardViewModel.swift in Sources */,
 				09504B9E2E736DD400A51E96 /* HappyBirthdayApp.swift in Sources */,
 				090118232E78492400BBE00B /* BirthdayCardFactory.swift in Sources */,

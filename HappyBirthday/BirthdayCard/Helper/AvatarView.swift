@@ -12,6 +12,7 @@ struct AvatarCircle: View {
     let image: Image?
     let placeholder: Image
     let cameraImage: Image
+    let showCameraIcon: Bool
     let diameter: CGFloat
     let borderColor: Color
     var onCameraTap: (() -> Void)? = nil
@@ -37,17 +38,18 @@ struct AvatarCircle: View {
                         let cy = h / 2
                         let x = cx + r * cos(theta)
                         let y = cy - r * sin(theta)
-
-                        Button(action: { onCameraTap?() }) {
-                            cameraImage
+                        if showCameraIcon {
+                            Button(action: { onCameraTap?() }) {
+                                cameraImage
                                     .resizable()
                                     .scaledToFit()
                                     .padding(4)
                                     .frame(width: iconSize, height: iconSize)
+                            }
+                            .position(x: x, y: y)
+                            .contentShape(Rectangle())
+                            .zIndex(1)
                         }
-                        .position(x: x, y: y)
-                        .contentShape(Rectangle())
-                        .zIndex(1)
                     }
                     .frame(width: diameter, height: diameter)
                 }
