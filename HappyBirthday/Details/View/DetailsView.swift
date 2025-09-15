@@ -40,6 +40,17 @@ struct DetailsView: View {
             Spacer()
             showBirthdayScreen
         }
+        .sheet(isPresented: $viewModel.showCamera) {
+            CameraPicker(image: $viewModel.avatarImage)
+                .ignoresSafeArea()
+        }
+        .alert("Camera Access Needed",
+               isPresented: $viewModel.showSettingsAlert) {
+            Button("Open Settings") { viewModel.openAppSettings() }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("Please allow camera access in Settings to take a photo.")
+        }
     }
     
     var birthdayPicker: some View {
@@ -80,6 +91,7 @@ struct DetailsView: View {
             if let avatarImage = viewModel.avatarImage {
                 Image(uiImage: avatarImage)
                     .resizable()
+                    .frame(width: 120, height: 120)
                     .scaledToFill()
             } else {
                 Image(systemName: "photo.fill")
@@ -107,7 +119,7 @@ struct DetailsView: View {
             }
 
             Button {
-                viewModel.
+                viewModel.handleCameraButtonTapped()
             } label: {
                 Label("Take Photo", systemImage: "camera")
                     .font(.headline)

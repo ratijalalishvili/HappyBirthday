@@ -15,6 +15,9 @@
 		09504BBB2E736DD600A51E96 /* HappyBirthdayUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504BBA2E736DD600A51E96 /* HappyBirthdayUITestsLaunchTests.swift */; };
 		09504BC92E73711B00A51E96 /* DetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504BC82E73711B00A51E96 /* DetailsView.swift */; };
 		09504BCB2E73726100A51E96 /* DetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09504BCA2E73726100A51E96 /* DetailsViewModel.swift */; };
+		097E2AFA2E78260200C875D8 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097E2AF92E78260200C875D8 /* CameraPicker.swift */; };
+		097E2B012E782A5900C875D8 /* BirthdayModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097E2B002E782A5900C875D8 /* BirthdayModel.swift */; };
+		097E2B042E782AC200C875D8 /* BirthdayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097E2B032E782AC200C875D8 /* BirthdayStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,6 +49,10 @@
 		09504BBA2E736DD600A51E96 /* HappyBirthdayUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HappyBirthdayUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		09504BC82E73711B00A51E96 /* DetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsView.swift; sourceTree = "<group>"; };
 		09504BCA2E73726100A51E96 /* DetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsViewModel.swift; sourceTree = "<group>"; };
+		097E2AF92E78260200C875D8 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		097E2AFB2E78265800C875D8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		097E2B002E782A5900C875D8 /* BirthdayModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthdayModel.swift; sourceTree = "<group>"; };
+		097E2B032E782AC200C875D8 /* BirthdayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthdayStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -96,6 +103,8 @@
 		09504B9C2E736DD400A51E96 /* HappyBirthday */ = {
 			isa = PBXGroup;
 			children = (
+				097E2AFB2E78265800C875D8 /* Info.plist */,
+				097E2AF72E7825F300C875D8 /* Helper */,
 				09504BC72E7370FD00A51E96 /* Details */,
 				09504B9D2E736DD400A51E96 /* HappyBirthdayApp.swift */,
 				09504BA12E736DD600A51E96 /* Assets.xcassets */,
@@ -132,10 +141,60 @@
 		09504BC72E7370FD00A51E96 /* Details */ = {
 			isa = PBXGroup;
 			children = (
-				09504BC82E73711B00A51E96 /* DetailsView.swift */,
-				09504BCA2E73726100A51E96 /* DetailsViewModel.swift */,
+				097E2B022E782AB900C875D8 /* Store */,
+				097E2AFC2E782A2700C875D8 /* Model */,
+				097E2AFD2E782A3500C875D8 /* View */,
+				097E2AFF2E782A4B00C875D8 /* ViewModel */,
 			);
 			path = Details;
+			sourceTree = "<group>";
+		};
+		097E2AF72E7825F300C875D8 /* Helper */ = {
+			isa = PBXGroup;
+			children = (
+				097E2AF82E7825F900C875D8 /* CameraPicker */,
+			);
+			path = Helper;
+			sourceTree = "<group>";
+		};
+		097E2AF82E7825F900C875D8 /* CameraPicker */ = {
+			isa = PBXGroup;
+			children = (
+				097E2AF92E78260200C875D8 /* CameraPicker.swift */,
+			);
+			path = CameraPicker;
+			sourceTree = "<group>";
+		};
+		097E2AFC2E782A2700C875D8 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				097E2B002E782A5900C875D8 /* BirthdayModel.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		097E2AFD2E782A3500C875D8 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				09504BC82E73711B00A51E96 /* DetailsView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		097E2AFF2E782A4B00C875D8 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				09504BCA2E73726100A51E96 /* DetailsViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		097E2B022E782AB900C875D8 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				097E2B032E782AC200C875D8 /* BirthdayStore.swift */,
+			);
+			path = Store;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -268,6 +327,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				097E2B042E782AC200C875D8 /* BirthdayStore.swift in Sources */,
+				097E2AFA2E78260200C875D8 /* CameraPicker.swift in Sources */,
+				097E2B012E782A5900C875D8 /* BirthdayModel.swift in Sources */,
 				09504B9E2E736DD400A51E96 /* HappyBirthdayApp.swift in Sources */,
 				09504BC92E73711B00A51E96 /* DetailsView.swift in Sources */,
 				09504BCB2E73726100A51E96 /* DetailsViewModel.swift in Sources */,
@@ -437,6 +499,10 @@
 				DEVELOPMENT_TEAM = 69652AZJP3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HappyBirthday/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "“We use the camera to let you take a birthday photo.”";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -467,6 +533,10 @@
 				DEVELOPMENT_TEAM = 69652AZJP3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HappyBirthday/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "“We use the camera to let you take a birthday photo.”";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
