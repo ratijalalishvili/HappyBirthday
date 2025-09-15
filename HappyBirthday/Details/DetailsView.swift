@@ -6,6 +6,8 @@
 //
 
 import SwiftUI
+import PhotosUI
+
 
 struct DetailsView: View {
     @StateObject var viewModel = DetailsViewModel()
@@ -31,25 +33,90 @@ struct DetailsView: View {
                 .font(.title)
                 .fontWeight(.bold)
             
-            DatePicker("Choose Birthday",
-                       selection: $viewModel.birthDay,
-                       in: Calendar.current.date(from: DateComponents(year: 1980))!...Date.now,
-                       displayedComponents: .date)
-                .datePickerStyle(.wheel)
-                .padding(.horizontal, 64)
-            Spacer()
+            birthdayPicker
+
+            photoSection
             
-            Button {
-                
-            } label: {
-                Text("Show birthday screen")
-                    .font(.title)
-                    .foregroundStyle(.white)
-                    .padding()
-                    .background { Color.blue}
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+            Spacer()
+            showBirthdayScreen
+        }
+    }
+    
+    var birthdayPicker: some View {
+        DatePicker("Choose Birthday",
+                   selection: $viewModel.birthDay,
+                   in: Calendar.current.date(from: DateComponents(year: 1980))!...Date.now,
+                   displayedComponents: .date)
+            .datePickerStyle(.wheel)
+            .padding(.horizontal, 64)
+    }
+    
+    var photoSection: some View {
+        VStack(spacing: 12) {
+            photoPreview
+            imageProviderHStack
+        }
+        .padding(.top, 8)
+        .padding(.horizontal, 24)
+    }
+    
+    var showBirthdayScreen: some View {
+        Button {
+            viewModel.showBirthdayScreen()
+        } label: {
+            Text("Show birthday screen")
+                .font(.title)
+                .foregroundStyle(.white)
+                .padding()
+                .background { Color.blue}
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+        }
+        .disabled(viewModel.isButtonDisabled)
+        .padding(.vertical, 16)
+    }
+    
+    var photoPreview: some View {
+        Group {
+            if let avatarImage = viewModel.avatarImage {
+                Image(uiImage: avatarImage)
+                    .resizable()
+                    .scaledToFill()
+            } else {
+                Image(systemName: "photo.fill")
+                    .resizable()
+                    .foregroundStyle(.gray)
             }
-            .disabled(viewModel.isButtonDisabled)
+        }
+        .frame(width: 120, height: 120)
+
+    }
+    
+    var imageProviderHStack: some View {
+        HStack(spacing: 12) {
+            PhotosPicker(
+                selection: $viewModel.selectedPhotoItem,
+                matching: .images,
+                photoLibrary: .shared()
+            ) {
+                Label("Choose Photo", systemImage: "photo.on.rectangle")
+                    .font(.headline)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 14)
+                    .background(Color.blue.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+
+            Button {
+                viewModel.
+            } label: {
+                Label("Take Photo", systemImage: "camera")
+                    .font(.headline)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 14)
+                    .background(Color.green.opacity(0.12))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+            .disabled(!UIImagePickerController.isSourceTypeAvailable(.camera))
         }
     }
 }

@@ -6,17 +6,28 @@
 //
 
 import Foundation
-import Observation
+import PhotosUI
+import UIKit
+import _PhotosUI_SwiftUI
 
-@Observable
 final class DetailsViewModel: ObservableObject {
-    var name: String = ""
+    @Published var name: String = ""
     
-    var birthDay: Date = {
-        Calendar.current.date(from: DateComponents(year: 2024, month: 1, day: 1))!
-    }()
+    @Published var birthDay: Date = Date.now
     
+    var selectedPhotoItem: PhotosPickerItem?
+    
+    @Published var avatarImage: UIImage?
+        
     var isButtonDisabled: Bool {
         name.isEmpty
+    }
+    
+    func showBirthdayScreen() {
+        // TODO: Show Birthday Screen
+    }
+    
+    func  handleCameraButtonTapped() {
+        // TODO: Handle Camera opnening
     }
 }
